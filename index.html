@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>CPM Files</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/">CPM <span>FILES</span></a><div id="navUser" class="navuser">Not signed in</div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">COMMUNITY APP LIBRARY</p><h1>Find your next<br><span>favourite app.</span></h1><p class="muted">Browse community uploads. Sign in to upload your own apps.</p></div><div class="heroMark">CPM<br><b>FILES</b></div></section>
+<div id="notice" role="status" class="notice" hidden></div>
+<section class="panel" id="authPanel">
+<div class="tabs"><button class="tab active" data-tab="login">Sign in</button><button class="tab" data-tab="register">Create account</button></div>
+<form id="loginForm" class="stack"><h2>Welcome back</h2><label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="24"></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Sign in</button><button type="button" class="textbtn" id="showRecovery">Forgot your account?</button></form>
+<form id="registerForm" class="stack" hidden><h2>Create your account</h2><label>Choose a username<input name="username" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="e.g. OmarPlayer"></label><label>Create a password<input name="password" type="password" autocomplete="new-password" required minlength="10"></label><label>Recovery email <small>(optional)</small><input name="email" type="email" placeholder="Only used if you lose access"></label><label>Choose a profile picture<select name="avatar"><option value="🚗">🚗 Sports car</option><option value="🏎️">🏎️ Racing</option><option value="🎮">🎮 Gamer</option><option value="⚽">⚽ Football</option><option value="🌟">🌟 Star</option><option value="🐼">🐼 Panda</option></select></label><p class="hint">No email is needed to create an account. Without a recovery email, a lost password cannot be reset.</p><button class="primary">Create account</button></form>
+<form id="recoveryForm" class="stack" hidden><h2>Find your account</h2><p class="muted">Enter the recovery email saved on your account. We'll send a one-time code if it matches.</p><label>Recovery email<input name="email" type="email" required></label><button class="primary">Send recovery code</button><button type="button" class="textbtn" id="backLogin">Back to sign in</button></form>
+<form id="resetForm" class="stack" hidden><h2>Reset password</h2><label>Recovery email<input name="email" type="email" required></label><label>6-digit code<input name="code" inputmode="numeric" required minlength="6" maxlength="6"></label><label>New password<input name="password" type="password" required minlength="10"></label><button class="primary">Reset password</button></form>
+</section>
+<section class="panel profile" id="profilePanel" hidden><div class="profilehead"><div id="avatarBig" class="avatar">🚗</div><div><h2 id="profileName"></h2><div id="roleBadge"></div><p class="muted">Your CPM Files account</p></div></div><label>Change profile picture<select id="changeAvatar"><option>🚗</option><option>🏎️</option><option>🎮</option><option>⚽</option><option>🌟</option><option>🐼</option></select></label><button id="saveAvatar" class="secondary">Save picture</button><button id="logout" class="textbtn">Sign out</button></section>
+<section class="panel" id="uploadPanel" hidden><h2>Upload an app</h2><p class="muted">Uploads are private until an administrator reviews and approves them.</p><form id="uploadForm" class="stack"><label>App name<input name="name" required maxlength="70"></label><label>Version<input name="version" required maxlength="30" placeholder="1.0.0"></label><label>Platform<select name="platform"><option>Android (APK)</option><option>iOS (IPA)</option></select></label><label>Description<textarea name="description" required maxlength="1000" rows="3"></textarea></label><label>App file<input name="file" type="file" required accept=".apk,.ipa,application/vnd.android.package-archive,application/octet-stream"></label><p class="hint">Maximum 80 MB in this starter. Only upload apps you created or have permission to distribute.</p><button class="primary">Submit for review</button></form></section>
+<section class="catalogue"><div class="sectionhead"><div><p class="eyebrow">THE LIBRARY</p><h2>Latest apps</h2></div><input id="search" class="search" placeholder="Search apps…"></div><div id="apps" class="apps"><p class="muted">Loading apps…</p></div></section>
+<section class="panel admin" id="adminPanel" hidden><h2>Developer review desk</h2><p class="muted">Review pending community uploads.</p><div id="pendingApps"></div></section>
+</main><footer>CPM Files · Community uploads should be reviewed before distribution.</footer>
+<script src="/app.js" defer></script>
+</body></html>
